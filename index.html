@@ -117,7 +117,7 @@
       </div>
 
       <div class="keyboard-wrap">
-        <div id="keyboard" class="keyboard" aria-label="virtual piano keys"></div>
+        <div id="keyboard" class="keyboard" aria-label="virtual piano keys" tabindex="0"></div>
       </div>
     </div>
   </div>
@@ -322,6 +322,8 @@
   let pointerMap = new Map(); // pointerId -> {id, el}
 
   keyboard.addEventListener('pointerdown', e=>{
+    // ensure iframe receives keyboard events after any click/touch
+    keyboard.focus({preventScroll:true});
     if(!audio) return;
     const el = e.target.closest('.key'); if(!el) return;
     keyboard.setPointerCapture(e.pointerId);
@@ -353,6 +355,7 @@
     initAudio();
     await audio.resume();
     gate.remove();
+    keyboard.focus({preventScroll:true});
   });
 
   // Safety: release all on blur
